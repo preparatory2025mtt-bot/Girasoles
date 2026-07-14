@@ -1,0 +1,413 @@
+/* ===========================
+   CONFIGURACIÓN GENERAL
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    position:relative;
+    background:#87CEEB;
+}
+
+/* ===========================
+   CIELO
+=========================== */
+
+.sky{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        to bottom,
+        #6fc8ff 0%,
+        #8dd8ff 30%,
+        #b9ecff 60%,
+        #dff7ff 100%
+    );
+    overflow:hidden;
+}
+
+/* ===========================
+   SOL
+=========================== */
+
+.sun{
+    position:absolute;
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    background:#FFD54A;
+    top:60px;
+    right:120px;
+
+    box-shadow:
+        0 0 40px #FFD54A,
+        0 0 70px #FFD54A,
+        0 0 100px rgba(255,213,74,.7);
+
+    animation:sunGlow 4s ease-in-out infinite;
+}
+
+@keyframes sunGlow{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.08);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
+}
+
+/* ===========================
+   NUBES
+=========================== */
+
+.cloud{
+    position:absolute;
+    width:170px;
+    height:60px;
+    background:white;
+    border-radius:60px;
+    opacity:.9;
+}
+
+.cloud::before,
+.cloud::after{
+    content:"";
+    position:absolute;
+    background:white;
+    border-radius:50%;
+}
+
+.cloud::before{
+    width:70px;
+    height:70px;
+    left:20px;
+    top:-25px;
+}
+
+.cloud::after{
+    width:90px;
+    height:90px;
+    right:18px;
+    top:-35px;
+}
+
+.cloud1{
+    top:90px;
+    left:-220px;
+    animation:cloudMove 45s linear infinite;
+}
+
+.cloud2{
+    top:180px;
+    left:-320px;
+    transform:scale(.8);
+    animation:cloudMove 60s linear infinite;
+}
+
+.cloud3{
+    top:260px;
+    left:-260px;
+    transform:scale(1.2);
+    animation:cloudMove 52s linear infinite;
+}
+
+@keyframes cloudMove{
+
+    from{
+        transform:translateX(0);
+    }
+
+    to{
+        transform:translateX(calc(100vw + 500px));
+    }
+
+}
+/* ===========================
+   MONTAÑAS
+=========================== */
+
+.mountains{
+    position:absolute;
+    width:100%;
+    height:45%;
+    bottom:25%;
+    overflow:hidden;
+}
+
+.mountain{
+    position:absolute;
+    bottom:0;
+    width:0;
+    height:0;
+    border-left:260px solid transparent;
+    border-right:260px solid transparent;
+    border-bottom:380px solid #5b7f57;
+}
+
+.mountain::after{
+    content:"";
+    position:absolute;
+    left:-60px;
+    top:80px;
+    width:0;
+    height:0;
+    border-left:60px solid transparent;
+    border-right:60px solid transparent;
+    border-bottom:90px solid #ffffff;
+}
+
+.m1{
+    left:-80px;
+}
+
+.m2{
+    left:280px;
+    transform:scale(1.15);
+    border-bottom-color:#6d8f65;
+}
+
+.m3{
+    right:-100px;
+    transform:scale(1.05);
+    border-bottom-color:#567651;
+}
+
+/* ===========================
+   COLINAS
+=========================== */
+
+.hills{
+    position:absolute;
+    width:100%;
+    height:35%;
+    bottom:15%;
+}
+
+.hill{
+    position:absolute;
+    bottom:0;
+    width:65%;
+    height:220px;
+    background:#5bbf57;
+    border-radius:50%;
+}
+
+.h1{
+    left:-10%;
+}
+
+.h2{
+    right:-10%;
+    background:#4fb14b;
+}
+
+/* ===========================
+   CAMPO
+=========================== */
+
+.field{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:28%;
+    background:linear-gradient(
+        to bottom,
+        #63c458,
+        #46a944,
+        #2e7d32
+    );
+}
+/* ===========================
+   GIRASOLES
+=========================== */
+
+.sunflower{
+    position:absolute;
+    bottom:40px;
+    width:80px;
+    height:260px;
+    transform-origin:bottom center;
+    animation:wind 4s ease-in-out infinite;
+}
+
+.s1{ left:8%; animation-delay:0s; }
+.s2{ left:28%; animation-delay:.6s; }
+.s3{ left:48%; animation-delay:1.2s; }
+.s4{ left:68%; animation-delay:1.8s; }
+.s5{ left:86%; animation-delay:2.4s; }
+
+.stem{
+    position:absolute;
+    bottom:0;
+    left:50%;
+    width:10px;
+    height:180px;
+    margin-left:-5px;
+    background:#2e7d32;
+    border-radius:10px;
+}
+
+.stem::before,
+.stem::after{
+    content:"";
+    position:absolute;
+    width:36px;
+    height:18px;
+    background:#43a047;
+    border-radius:50%;
+}
+
+.stem::before{
+    left:-28px;
+    top:55px;
+    transform:rotate(-35deg);
+}
+
+.stem::after{
+    right:-28px;
+    top:100px;
+    transform:rotate(35deg);
+}
+
+.flower{
+    position:absolute;
+    top:0;
+    left:50%;
+    width:80px;
+    height:80px;
+    margin-left:-40px;
+}
+
+.center{
+    position:absolute;
+    top:20px;
+    left:20px;
+    width:40px;
+    height:40px;
+    background:#5d4037;
+    border-radius:50%;
+    z-index:2;
+}
+
+.center::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    box-shadow:
+        0 0 0 2px rgba(255,255,255,.08) inset,
+        0 0 10px rgba(0,0,0,.25) inset;
+}
+
+.flower::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    background:
+    radial-gradient(circle,#fbc02d 18%,transparent 19%),
+    repeating-conic-gradient(
+        #ffeb3b 0deg 10deg,
+        #f9a825 10deg 20deg
+    );
+    z-index:1;
+}
+/* ===========================
+   ANIMACIONES
+=========================== */
+
+@keyframes wind{
+
+    0%{
+        transform:rotate(-2deg);
+    }
+
+    25%{
+        transform:rotate(2deg);
+    }
+
+    50%{
+        transform:rotate(-3deg);
+    }
+
+    75%{
+        transform:rotate(2deg);
+    }
+
+    100%{
+        transform:rotate(-2deg);
+    }
+
+}
+
+/* Brillo del centro */
+
+.center{
+    animation:centerGlow 3s ease-in-out infinite;
+}
+
+@keyframes centerGlow{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.08);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
+}
+
+/* Movimiento suave de las flores */
+
+.flower{
+    animation:flowerMove 4s ease-in-out infinite;
+}
+
+@keyframes flowerMove{
+
+    0%{
+        transform:rotate(0deg);
+    }
+
+    50%{
+        transform:rotate(3deg);
+    }
+
+    100%{
+        transform:rotate(0deg);
+    }
+
+}
+
+/* Suaviza las animaciones */
+
+.sun,
+.cloud,
+.sunflower,
+.flower,
+.center{
+    will-change:transform;
+}
